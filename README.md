@@ -1,17 +1,22 @@
-# mi_primer_app
+# Reportes Comunitarios
 
-A new Flutter project.
+Aplicación móvil para registrar y consultar reportes de problemas en la comunidad, como huecos, luminarias dañadas y fugas de agua.
 
-## Getting Started
+El proyecto modela los reportes mediante una entidad principal, una ubicación como objeto de valor y diferentes estados del reporte.
 
-This project is a starting point for a Flutter application.
+## El dominio
 
-A few resources to get you started if this is your first Flutter project:
+- `Reporte` — entidad principal. Identidad: `id`.
+- `Ubicacion` — objeto de valor que representa latitud, longitud y barrio.
+- `EstadoReporte` — estados sellados: Borrador, Enviado, EnRevision, Resuelto y Rechazado.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Los datos de los reportes se cargan desde un archivo JSON local.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Se utiliza `freezed` para generar la implementación de la entidad `Reporte`, reducir código repetitivo y facilitar la igualdad y el uso de `copyWith`.
+
+## Cómo correrlo
+
+```bash
+flutter pub get
+flutter test
+flutter run
